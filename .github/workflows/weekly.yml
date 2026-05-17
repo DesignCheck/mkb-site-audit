@@ -1,0 +1,42 @@
+name: Weekly self-audit
+
+# Draait elke maandag 03:00 UTC en publiceert een vers rapport
+# voor designcheck.nl zelf naar de repo.
+
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      - name: Run audit
+        env:
+          PAGESPEED_API_KEY: ${{ secrets.PAGESPEED_API_KEY }}
+        run: |
+          mkdir -p reports
+          DATE=$(date -u +%Y-%m-%d)
+          node bin/cli.js https://designcheck.nl --output reports/$DATE.md
+          node bin/cli.js https://designcheck.nl --json --output reports/$DATE.json
+          echo "DATE=$DATE" >> $GITHUB_ENV
+
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add reports/
+          git diff --staged --quiet || git commit -m "audit: $DATE self-audit report"
+          git push

@@ -1,0 +1,51 @@
+{
+  "name": "@designcheck/mkb-audit",
+  "version": "0.1.0",
+  "description": "Een audit-CLI voor NL-MKB websites — Lighthouse + NL-specifieke checks (KvK, AVG, cookies, Schema.org, lokale SEO).",
+  "type": "module",
+  "bin": {
+    "mkb-audit": "bin/cli.js"
+  },
+  "main": "src/index.js",
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "audit": "node bin/cli.js",
+    "self": "node bin/cli.js https://designcheck.nl",
+    "test": "node test/smoke.js"
+  },
+  "keywords": [
+    "lighthouse",
+    "audit",
+    "seo",
+    "mkb",
+    "nl",
+    "nederland",
+    "webdesign",
+    "avg",
+    "gdpr",
+    "kvk",
+    "designcheck"
+  ],
+  "author": "DesignCheck (Twan van Hulst + Lorenzo Ruisi) <info@designcheck.nl> (https://designcheck.nl)",
+  "license": "MIT",
+  "homepage": "https://designcheck.nl",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DesignCheck/mkb-site-audit.git"
+  },
+  "bugs": {
+    "url": "https://github.com/DesignCheck/mkb-site-audit/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "commander": "^12.1.0"
+  }
+}
